@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyline Ops — Meals &amp; Dining</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class='bx bxs-plane-alt'></i></div>
+      <div>
+        <div class="brand-name">Skyline<span>Ops</span></div>
+        <div class="brand-tag">Airport Control</div>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Operations</div>
+    <ul class="side-nav">
+      <li><a href="index.html"><i class='bx bxs-dashboard'></i> Home Dashboard</a></li>
+      <li><a href="tickets.html"><i class='bx bx-purchase-tag-alt'></i> Ticket Management</a></li>
+      <li><a href="departures.html"><i class='bx bx-log-out-circle'></i> Departures</a></li>
+      <li><a href="arrivals.html"><i class='bx bx-log-in-circle'></i> Arrivals</a></li>
+      <li><a href="meals.html" class="active"><i class='bx bx-restaurant'></i> Meals &amp; Dining</a></li>
+    </ul>
+
+    <div class="side-foot">
+      <div class="pilot">
+        <div class="avatar">RA</div>
+        <div>
+          <div class="name">Rania Ahmed</div>
+          <div class="role">Duty Manager</div>
+        </div>
+      </div>
+      <a href="#" class="logout"><i class='bx bx-log-out'></i> Sign out</a>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menu-toggle" aria-label="Open menu"><i class='bx bx-menu'></i></button>
+        <div>
+          <div class="page-eyebrow">In-Flight Service</div>
+          <h1 class="page-title">Meals &amp; Dining</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-chip">
+          <span class="time" id="live-time">--:--:--</span>
+          <span class="date" id="live-date">-- --- ----</span>
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class='bx bx-bell'></i></button>
+        <div class="avatar-chip">RA</div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <div class="section-head">
+        <div>
+          <h2>Onboard Lunch Menu</h2>
+          <p>Priced per tray, served across economy and business cabins</p>
+        </div>
+      </div>
+
+      <div class="meal-tabs">
+        <button class="meal-tab active" data-category="all">All Items</button>
+        <button class="meal-tab" data-category="lunch">Lunch Trays</button>
+        <button class="meal-tab" data-category="snacks">Snacks</button>
+        <button class="meal-tab" data-category="beverages">Beverages</button>
+      </div>
+
+      <div class="grid grid-3" style="margin-bottom:2rem;">
+
+        <div class="meal-card" data-meal-category="lunch">
+          <div class="meal-icon"><i class='bx bx-bowl-hot'></i></div>
+          <div class="meal-name">Chicken Karahi Tray</div>
+          <p class="meal-desc">Boneless chicken karahi, steamed rice, salad &amp; naan. A cabin favourite on domestic routes.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Economy Lunch</span>
+            <span class="meal-price">Rs 950</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="lunch">
+          <div class="meal-icon"><i class='bx bx-bowl-hot'></i></div>
+          <div class="meal-name">Beef Biryani Tray</div>
+          <p class="meal-desc">Slow-cooked beef biryani with raita and shirazi salad, sealed fresh before boarding.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Economy Lunch</span>
+            <span class="meal-price">Rs 1,050</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="lunch">
+          <div class="meal-icon"><i class='bx bx-leaf'></i></div>
+          <div class="meal-name">Vegetable Daal Tray</div>
+          <p class="meal-desc">Yellow daal, mixed vegetable curry, steamed rice and roti — a full vegetarian option.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Economy Lunch</span>
+            <span class="meal-price">Rs 800</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="lunch">
+          <div class="meal-icon"><i class='bx bx-restaurant'></i></div>
+          <div class="meal-name">Grilled Salmon Plate</div>
+          <p class="meal-desc">Herb-grilled salmon, roasted vegetables and lemon butter sauce, plated on porcelain.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Business Lunch</span>
+            <span class="meal-price">Rs 3,200</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="lunch">
+          <div class="meal-icon"><i class='bx bx-restaurant'></i></div>
+          <div class="meal-name">Lamb Steak &amp; Jus</div>
+          <p class="meal-desc">Pan-seared lamb steak, rosemary jus, mash and seasonal greens. Served with a warm bread basket.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Business Lunch</span>
+            <span class="meal-price">Rs 3,600</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="lunch">
+          <div class="meal-icon"><i class='bx bx-bowl-rice'></i></div>
+          <div class="meal-name">Chinese Noodle Box</div>
+          <p class="meal-desc">Stir-fried noodles with chicken and vegetables, soy-sesame sauce, spring roll on the side.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Economy Lunch</span>
+            <span class="meal-price">Rs 900</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="snacks">
+          <div class="meal-icon"><i class='bx bx-cookie'></i></div>
+          <div class="meal-name">Trail Mix Pack</div>
+          <p class="meal-desc">Roasted nuts, dried fruit and dark chocolate chips — 60g resealable pouch.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Snack</span>
+            <span class="meal-price">Rs 250</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="snacks">
+          <div class="meal-icon"><i class='bx bx-baguette'></i></div>
+          <div class="meal-name">Club Sandwich</div>
+          <p class="meal-desc">Triple-layer chicken club sandwich with lettuce, tomato and mayo, cut into quarters.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Snack</span>
+            <span class="meal-price">Rs 550</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="snacks">
+          <div class="meal-icon"><i class='bx bx-cookie'></i></div>
+          <div class="meal-name">Fresh Fruit Cup</div>
+          <p class="meal-desc">Seasonal melon, grapes and berries, chilled and lightly sweetened.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Snack</span>
+            <span class="meal-price">Rs 300</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="beverages">
+          <div class="meal-icon"><i class='bx bx-coffee-togo'></i></div>
+          <div class="meal-name">Fresh Brewed Coffee</div>
+          <p class="meal-desc">Single-origin coffee, brewed onboard, served hot with cream and sugar on request.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Beverage</span>
+            <span class="meal-price">Rs 200</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="beverages">
+          <div class="meal-icon"><i class='bx bx-drink'></i></div>
+          <div class="meal-name">Fresh Juice</div>
+          <p class="meal-desc">Choice of orange, apple or mixed berry, served chilled in a sealed cup.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Beverage</span>
+            <span class="meal-price">Rs 220</span>
+          </div>
+        </div>
+
+        <div class="meal-card" data-meal-category="beverages">
+          <div class="meal-icon"><i class='bx bx-glass'></i></div>
+          <div class="meal-name">Sparkling Water</div>
+          <p class="meal-desc">330ml chilled sparkling water, complimentary in business, paid in economy.</p>
+          <div class="meal-foot">
+            <span class="meal-tag">Beverage</span>
+            <span class="meal-price">Rs 150</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Dietary &amp; Special Requests</h2>
+            <p>Passengers can flag requirements at least 24 hours before departure</p>
+          </div>
+        </div>
+        <div class="grid grid-4">
+          <div style="display:flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.85rem;"><i class='bx bx-leaf' style="color:var(--green);font-size:1.2rem;"></i> Vegetarian</div>
+          <div style="display:flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.85rem;"><i class='bx bx-check-shield' style="color:var(--sky);font-size:1.2rem;"></i> Halal certified</div>
+          <div style="display:flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.85rem;"><i class='bx bx-no-entry' style="color:var(--red);font-size:1.2rem;"></i> Nut-free available</div>
+          <div style="display:flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.85rem;"><i class='bx bx-child' style="color:var(--gold-soft);font-size:1.2rem;"></i> Child meal tray</div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="brand">
+              <div class="brand-mark"><i class='bx bxs-plane-alt'></i></div>
+              <div>
+                <div class="brand-name">Skyline<span>Ops</span></div>
+                <div class="brand-tag">Airport Control</div>
+              </div>
+            </div>
+            <p class="footer-about">A single control tower for ticketing, gates, baggage and dining — built for teams that run airports, not spreadsheets.</p>
+            <div class="footer-social">
+              <a href="#" aria-label="Twitter"><i class='bx bxl-twitter'></i></a>
+              <a href="#" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+              <a href="#" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Operations</h4>
+            <ul>
+              <li><a href="index.html">Dashboard</a></li>
+              <li><a href="tickets.html">Ticket Management</a></li>
+              <li><a href="departures.html">Departures</a></li>
+              <li><a href="arrivals.html">Arrivals</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Passenger</h4>
+            <ul>
+              <li><a href="meals.html">Meals &amp; Dining</a></li>
+              <li><a href="tickets.html">Book a Ticket</a></li>
+              <li><a href="departures.html">Baggage Allowance</a></li>
+              <li><a href="#">Help Centre</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Tower</h4>
+            <ul class="footer-contact">
+              <li><i class='bx bx-map'></i> Allama Iqbal Intl. Airport, Lahore</li>
+              <li><i class='bx bx-phone'></i> +92 42 111 786 786</li>
+              <li><i class='bx bx-envelope'></i> ops@skylineops.example</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Skyline Ops. Built for the U Devs internship task.</span>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Status</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

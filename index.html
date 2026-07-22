@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyline Ops — Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class='bx bxs-plane-alt'></i></div>
+      <div>
+        <div class="brand-name">Skyline<span>Ops</span></div>
+        <div class="brand-tag">Airport Control</div>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Operations</div>
+    <ul class="side-nav">
+      <li><a href="index.html" class="active"><i class='bx bxs-dashboard'></i> Home Dashboard</a></li>
+      <li><a href="tickets.html"><i class='bx bx-purchase-tag-alt'></i> Ticket Management</a></li>
+      <li><a href="departures.html"><i class='bx bx-log-out-circle'></i> Departures</a></li>
+      <li><a href="arrivals.html"><i class='bx bx-log-in-circle'></i> Arrivals</a></li>
+      <li><a href="meals.html"><i class='bx bx-restaurant'></i> Meals &amp; Dining</a></li>
+    </ul>
+
+    <div class="side-foot">
+      <div class="pilot">
+        <div class="avatar">RA</div>
+        <div>
+          <div class="name">Rania Ahmed</div>
+          <div class="role">Duty Manager</div>
+        </div>
+      </div>
+      <a href="#" class="logout"><i class='bx bx-log-out'></i> Sign out</a>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menu-toggle" aria-label="Open menu"><i class='bx bx-menu'></i></button>
+        <div>
+          <div class="page-eyebrow">Terminal 1 &middot; Mission Control</div>
+          <h1 class="page-title">Home Dashboard</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-chip">
+          <span class="time" id="live-time">--:--:--</span>
+          <span class="date" id="live-date">-- --- ----</span>
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class='bx bx-bell'></i></button>
+        <div class="avatar-chip">RA</div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Stats -->
+      <div class="grid grid-4" style="margin-bottom:1.3rem;">
+        <div class="stat-card">
+          <div class="stat-top">
+            <div>
+              <div class="stat-label">Flights Today</div>
+              <div class="stat-value">48</div>
+            </div>
+            <div class="stat-icon" style="background:var(--sky-dim);color:var(--sky);"><i class='bx bx-plane'></i></div>
+          </div>
+          <div class="stat-foot"><i class='bx bx-trending-up trend-up'></i> <span class="trend-up">6 more</span> than yesterday</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div>
+              <div class="stat-label">On-Time Performance</div>
+              <div class="stat-value">93%</div>
+            </div>
+            <div class="stat-icon" style="background:var(--green-dim);color:var(--green);"><i class='bx bx-time-five'></i></div>
+          </div>
+          <div class="stat-foot"><i class='bx bx-trending-up trend-up'></i> <span class="trend-up">+2.1%</span> this week</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div>
+              <div class="stat-label">Active Bookings</div>
+              <div class="stat-value">1,284</div>
+            </div>
+            <div class="stat-icon" style="background:var(--gold-dim);color:var(--gold-soft);"><i class='bx bx-purchase-tag-alt'></i></div>
+          </div>
+          <div class="stat-foot"><i class='bx bx-trending-up trend-up'></i> <span class="trend-up">+112</span> since Monday</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div>
+              <div class="stat-label">Today&rsquo;s Revenue</div>
+              <div class="stat-value">Rs 18.6M</div>
+            </div>
+            <div class="stat-icon" style="background:var(--red-dim);color:var(--red);"><i class='bx bx-wallet'></i></div>
+          </div>
+          <div class="stat-foot"><i class='bx bx-trending-down trend-down'></i> <span class="trend-down">-3.4%</span> vs last Wed</div>
+        </div>
+      </div>
+
+      <!-- Live board + quick actions -->
+      <div class="grid grid-2" style="margin-bottom:1.3rem;">
+
+        <div class="board">
+          <div class="section-head" style="padding:1.2rem 1.4rem 0;">
+            <div>
+              <h2>Live Board</h2>
+              <p>Next departures &amp; arrivals across all gates</p>
+            </div>
+            <a href="departures.html" class="btn btn-ghost btn-sm">Full board <i class='bx bx-right-arrow-alt'></i></a>
+          </div>
+          <div class="board-legend" style="margin-top:1rem;">
+            <span>Time</span><span>Flight</span><span>Route</span><span>Gate</span><span>Bag kg</span><span>Status</span>
+          </div>
+
+          <div class="board-row">
+            <span class="flap flap-time">14:20</span>
+            <span class="flap flap-code">SK 402</span>
+            <div class="board-city">Lahore &rarr; Dubai<small>OUT &middot; LHE-DXB</small></div>
+            <span class="flap flap-gate">B12</span>
+            <span class="board-baggage"><b>20&ndash;32</b></span>
+            <span class="pill pill-green">On Time</span>
+          </div>
+          <div class="board-row">
+            <span class="flap flap-time">14:45</span>
+            <span class="flap flap-code">SK 118</span>
+            <div class="board-city">Karachi &rarr; Lahore<small>IN &middot; KHI-LHE</small></div>
+            <span class="flap flap-gate">A03</span>
+            <span class="board-baggage"><b>15&ndash;30</b></span>
+            <span class="pill pill-amber">Delayed</span>
+          </div>
+          <div class="board-row">
+            <span class="flap flap-time">15:05</span>
+            <span class="flap flap-code">SK 771</span>
+            <div class="board-city">Lahore &rarr; London<small>OUT &middot; LHE-LHR</small></div>
+            <span class="flap flap-gate">C07</span>
+            <span class="board-baggage"><b>23&ndash;40</b></span>
+            <span class="pill pill-sky">Boarding</span>
+          </div>
+          <div class="board-row">
+            <span class="flap flap-time">15:30</span>
+            <span class="flap flap-code">SK 256</span>
+            <div class="board-city">Islamabad &rarr; Lahore<small>IN &middot; ISB-LHE</small></div>
+            <span class="flap flap-gate">A05</span>
+            <span class="board-baggage"><b>15&ndash;30</b></span>
+            <span class="pill pill-green">On Time</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:1.3rem;">
+          <div class="card">
+            <h2 style="font-size:1rem; margin-bottom:1rem;">Quick Actions</h2>
+            <div style="display:flex; flex-direction:column; gap:.7rem;">
+              <a href="tickets.html" class="btn btn-primary btn-block"><i class='bx bx-plus-circle'></i> Book a Ticket</a>
+              <a href="departures.html" class="btn btn-ghost btn-block"><i class='bx bx-luggage'></i> Check Baggage Limit</a>
+              <a href="meals.html" class="btn btn-ghost btn-block"><i class='bx bx-restaurant'></i> View Meal Menu</a>
+            </div>
+          </div>
+          <div class="card">
+            <h2 style="font-size:1rem; margin-bottom:.9rem;">Weather &amp; Runway</h2>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:.8rem;">
+              <div style="display:flex;align-items:center;gap:.6rem;">
+                <i class='bx bx-sun' style="font-size:1.6rem;color:var(--gold-soft);"></i>
+                <div>
+                  <div style="font-weight:600;">Lahore, LHE</div>
+                  <div style="font-size:.78rem;color:var(--muted);">Clear &middot; Visibility 10km</div>
+                </div>
+              </div>
+              <div class="stat-value" style="font-size:1.3rem;">36&deg;C</div>
+            </div>
+            <div class="divider-dashed"></div>
+            <div style="display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted);">
+              <span>Runway 18L</span> <span class="pill pill-green">Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick nav cards -->
+      <div class="grid grid-4">
+        <a href="tickets.html" class="stat-card" style="text-decoration:none;">
+          <div class="stat-top">
+            <div class="stat-label" style="text-transform:none;font-size:.86rem;color:var(--text);font-weight:600;">Ticket Management</div>
+            <div class="stat-icon" style="background:var(--gold-dim);color:var(--gold-soft);"><i class='bx bx-purchase-tag-alt'></i></div>
+          </div>
+          <p style="font-size:.8rem;color:var(--muted);margin:0;">Search fares, manage bookings, book from anywhere.</p>
+        </a>
+        <a href="departures.html" class="stat-card" style="text-decoration:none;">
+          <div class="stat-top">
+            <div class="stat-label" style="text-transform:none;font-size:.86rem;color:var(--text);font-weight:600;">Departures</div>
+            <div class="stat-icon" style="background:var(--sky-dim);color:var(--sky);"><i class='bx bx-log-out-circle'></i></div>
+          </div>
+          <p style="font-size:.8rem;color:var(--muted);margin:0;">Live split-flap board with baggage allowances.</p>
+        </a>
+        <a href="arrivals.html" class="stat-card" style="text-decoration:none;">
+          <div class="stat-top">
+            <div class="stat-label" style="text-transform:none;font-size:.86rem;color:var(--text);font-weight:600;">Arrivals</div>
+            <div class="stat-icon" style="background:var(--green-dim);color:var(--green);"><i class='bx bx-log-in-circle'></i></div>
+          </div>
+          <p style="font-size:.8rem;color:var(--muted);margin:0;">Track inbound flights, gates, and belt numbers.</p>
+        </a>
+        <a href="meals.html" class="stat-card" style="text-decoration:none;">
+          <div class="stat-top">
+            <div class="stat-label" style="text-transform:none;font-size:.86rem;color:var(--text);font-weight:600;">Meals &amp; Dining</div>
+            <div class="stat-icon" style="background:var(--red-dim);color:var(--red);"><i class='bx bx-restaurant'></i></div>
+          </div>
+          <p style="font-size:.8rem;color:var(--muted);margin:0;">In-flight lunch menu with pricing by class.</p>
+        </a>
+      </div>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="brand">
+              <div class="brand-mark"><i class='bx bxs-plane-alt'></i></div>
+              <div>
+                <div class="brand-name">Skyline<span>Ops</span></div>
+                <div class="brand-tag">Airport Control</div>
+              </div>
+            </div>
+            <p class="footer-about">A single control tower for ticketing, gates, baggage and dining — built for teams that run airports, not spreadsheets.</p>
+            <div class="footer-social">
+              <a href="#" aria-label="Twitter"><i class='bx bxl-twitter'></i></a>
+              <a href="#" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+              <a href="#" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Operations</h4>
+            <ul>
+              <li><a href="index.html">Dashboard</a></li>
+              <li><a href="tickets.html">Ticket Management</a></li>
+              <li><a href="departures.html">Departures</a></li>
+              <li><a href="arrivals.html">Arrivals</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Passenger</h4>
+            <ul>
+              <li><a href="meals.html">Meals &amp; Dining</a></li>
+              <li><a href="tickets.html">Book a Ticket</a></li>
+              <li><a href="departures.html">Baggage Allowance</a></li>
+              <li><a href="#">Help Centre</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Tower</h4>
+            <ul class="footer-contact">
+              <li><i class='bx bx-map'></i> Allama Iqbal Intl. Airport, Lahore</li>
+              <li><i class='bx bx-phone'></i> +92 42 111 786 786</li>
+              <li><i class='bx bx-envelope'></i> ops@skylineops.example</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Skyline Ops. Built for the U Devs internship task.</span>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Status</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

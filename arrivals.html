@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyline Ops — Arrivals</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class='bx bxs-plane-alt'></i></div>
+      <div>
+        <div class="brand-name">Skyline<span>Ops</span></div>
+        <div class="brand-tag">Airport Control</div>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Operations</div>
+    <ul class="side-nav">
+      <li><a href="index.html"><i class='bx bxs-dashboard'></i> Home Dashboard</a></li>
+      <li><a href="tickets.html"><i class='bx bx-purchase-tag-alt'></i> Ticket Management</a></li>
+      <li><a href="departures.html"><i class='bx bx-log-out-circle'></i> Departures</a></li>
+      <li><a href="arrivals.html" class="active"><i class='bx bx-log-in-circle'></i> Arrivals</a></li>
+      <li><a href="meals.html"><i class='bx bx-restaurant'></i> Meals &amp; Dining</a></li>
+    </ul>
+
+    <div class="side-foot">
+      <div class="pilot">
+        <div class="avatar">RA</div>
+        <div>
+          <div class="name">Rania Ahmed</div>
+          <div class="role">Duty Manager</div>
+        </div>
+      </div>
+      <a href="#" class="logout"><i class='bx bx-log-out'></i> Sign out</a>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menu-toggle" aria-label="Open menu"><i class='bx bx-menu'></i></button>
+        <div>
+          <div class="page-eyebrow">Terminal 1 &middot; Inbound</div>
+          <h1 class="page-title">Arrivals</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-chip">
+          <span class="time" id="live-time">--:--:--</span>
+          <span class="date" id="live-date">-- --- ----</span>
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class='bx bx-bell'></i></button>
+        <div class="avatar-chip">RA</div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <div class="section-head">
+        <div>
+          <h2>Arrivals Board</h2>
+          <p>Live split-flap board — includes baggage-claim belt &amp; allowance flown</p>
+        </div>
+        <span class="pill pill-sky"><i class='bx bx-refresh'></i> Auto-updating</span>
+      </div>
+
+      <div class="board" style="margin-bottom:1.6rem;">
+        <div class="board-legend">
+          <span>Time</span><span>Flight</span><span>Origin</span><span>Belt</span><span>Bag kg</span><span>Status</span><span></span>
+        </div>
+
+        <div class="board-row">
+          <span class="flap flap-time">13:55</span>
+          <span class="flap flap-code">SK 118</span>
+          <div class="board-city">Karachi <small>KHI &middot; Domestic</small></div>
+          <span class="flap flap-gate">3</span>
+          <span class="board-baggage"><b>15&ndash;30</b> kg</span>
+          <span class="pill pill-amber">Delayed</span>
+          <span></span>
+        </div>
+        <div class="board-row">
+          <span class="flap flap-time">14:20</span>
+          <span class="flap flap-code">SK 256</span>
+          <div class="board-city">Islamabad <small>ISB &middot; Domestic</small></div>
+          <span class="flap flap-gate">1</span>
+          <span class="board-baggage"><b>15&ndash;30</b> kg</span>
+          <span class="pill pill-green">Landed</span>
+          <span></span>
+        </div>
+        <div class="board-row">
+          <span class="flap flap-time">15:10</span>
+          <span class="flap flap-code">SK 640</span>
+          <div class="board-city">Dubai <small>DXB &middot; Terminal 3</small></div>
+          <span class="flap flap-gate">5</span>
+          <span class="board-baggage"><b>20&ndash;32</b> kg</span>
+          <span class="pill pill-sky">In Transit</span>
+          <span></span>
+        </div>
+        <div class="board-row">
+          <span class="flap flap-time">16:00</span>
+          <span class="flap flap-code">SK 802</span>
+          <div class="board-city">Doha <small>DOH &middot; Terminal 2</small></div>
+          <span class="flap flap-gate">4</span>
+          <span class="board-baggage"><b>20&ndash;32</b> kg</span>
+          <span class="pill pill-green">On Time</span>
+          <span></span>
+        </div>
+        <div class="board-row">
+          <span class="flap flap-time">16:45</span>
+          <span class="flap flap-code">SK 771</span>
+          <div class="board-city">London <small>LHR &middot; Terminal 5</small></div>
+          <span class="flap flap-gate">2</span>
+          <span class="board-baggage"><b>23&ndash;40</b> kg</span>
+          <span class="pill pill-green">On Time</span>
+          <span></span>
+        </div>
+        <div class="board-row">
+          <span class="flap flap-time">17:30</span>
+          <span class="flap flap-code">SK 213</span>
+          <div class="board-city">Jeddah <small>JED &middot; Terminal 1</small></div>
+          <span class="flap flap-gate">3</span>
+          <span class="board-baggage"><b>20&ndash;35</b> kg</span>
+          <span class="pill pill-red">Cancelled</span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Baggage Claim &amp; Customs</h2>
+              <p>Belt assignment updates automatically once a flight lands</p>
+            </div>
+            <i class='bx bx-luggage' style="font-size:1.4rem;color:var(--gold-soft);"></i>
+          </div>
+          <div class="table-wrap" style="border:none;">
+            <table>
+              <thead><tr><th>Belt</th><th>Flight</th><th>Allowance</th><th>Customs</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">Belt 1</td><td class="mono">SK 256</td><td class="mono">15&ndash;30 kg</td><td><span class="pill pill-green">Cleared</span></td></tr>
+                <tr><td class="mono">Belt 3</td><td class="mono">SK 118</td><td class="mono">15&ndash;30 kg</td><td><span class="pill pill-amber">In Progress</span></td></tr>
+                <tr><td class="mono">Belt 5</td><td class="mono">SK 640</td><td class="mono">20&ndash;32 kg</td><td><span class="pill pill-sky">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:.95rem; margin-bottom:1rem;">Today&rsquo;s Inbound Summary</h2>
+          <div style="display:flex; flex-direction:column; gap:.9rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="color:var(--muted); font-size:.85rem;">Flights landed</span>
+              <span class="stat-value" style="font-size:1.2rem;">21</span>
+            </div>
+            <div class="divider-dashed" style="margin:0;"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="color:var(--muted); font-size:.85rem;">Passengers processed</span>
+              <span class="stat-value" style="font-size:1.2rem;">3,940</span>
+            </div>
+            <div class="divider-dashed" style="margin:0;"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="color:var(--muted); font-size:.85rem;">Avg. baggage per pax</span>
+              <span class="stat-value" style="font-size:1.2rem;">19.4 kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="brand">
+              <div class="brand-mark"><i class='bx bxs-plane-alt'></i></div>
+              <div>
+                <div class="brand-name">Skyline<span>Ops</span></div>
+                <div class="brand-tag">Airport Control</div>
+              </div>
+            </div>
+            <p class="footer-about">A single control tower for ticketing, gates, baggage and dining — built for teams that run airports, not spreadsheets.</p>
+            <div class="footer-social">
+              <a href="#" aria-label="Twitter"><i class='bx bxl-twitter'></i></a>
+              <a href="#" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+              <a href="#" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Operations</h4>
+            <ul>
+              <li><a href="index.html">Dashboard</a></li>
+              <li><a href="tickets.html">Ticket Management</a></li>
+              <li><a href="departures.html">Departures</a></li>
+              <li><a href="arrivals.html">Arrivals</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Passenger</h4>
+            <ul>
+              <li><a href="meals.html">Meals &amp; Dining</a></li>
+              <li><a href="tickets.html">Book a Ticket</a></li>
+              <li><a href="departures.html">Baggage Allowance</a></li>
+              <li><a href="#">Help Centre</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Tower</h4>
+            <ul class="footer-contact">
+              <li><i class='bx bx-map'></i> Allama Iqbal Intl. Airport, Lahore</li>
+              <li><i class='bx bx-phone'></i> +92 42 111 786 786</li>
+              <li><i class='bx bx-envelope'></i> ops@skylineops.example</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Skyline Ops. Built for the U Devs internship task.</span>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Status</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

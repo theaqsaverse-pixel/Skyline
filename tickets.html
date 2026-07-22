@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyline Ops — Ticket Management</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class='bx bxs-plane-alt'></i></div>
+      <div>
+        <div class="brand-name">Skyline<span>Ops</span></div>
+        <div class="brand-tag">Airport Control</div>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Operations</div>
+    <ul class="side-nav">
+      <li><a href="index.html"><i class='bx bxs-dashboard'></i> Home Dashboard</a></li>
+      <li><a href="tickets.html" class="active"><i class='bx bx-purchase-tag-alt'></i> Ticket Management</a></li>
+      <li><a href="departures.html"><i class='bx bx-log-out-circle'></i> Departures</a></li>
+      <li><a href="arrivals.html"><i class='bx bx-log-in-circle'></i> Arrivals</a></li>
+      <li><a href="meals.html"><i class='bx bx-restaurant'></i> Meals &amp; Dining</a></li>
+    </ul>
+
+    <div class="side-foot">
+      <div class="pilot">
+        <div class="avatar">RA</div>
+        <div>
+          <div class="name">Rania Ahmed</div>
+          <div class="role">Duty Manager</div>
+        </div>
+      </div>
+      <a href="#" class="logout"><i class='bx bx-log-out'></i> Sign out</a>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menu-toggle" aria-label="Open menu"><i class='bx bx-menu'></i></button>
+        <div>
+          <div class="page-eyebrow">Reservations</div>
+          <h1 class="page-title">Ticket Management</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-chip">
+          <span class="time" id="live-time">--:--:--</span>
+          <span class="date" id="live-date">-- --- ----</span>
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class='bx bx-bell'></i></button>
+        <div class="avatar-chip">RA</div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <div class="grid grid-2" style="align-items:start; margin-bottom:1.3rem;">
+
+        <!-- Book from anywhere -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Book a Ticket, From Anywhere</h2>
+              <p>Any origin, any destination, no location restriction — search and hold a fare in seconds.</p>
+            </div>
+            <span class="pill pill-sky"><i class='bx bx-globe'></i> Global routing</span>
+          </div>
+
+          <form id="booking-form">
+            <div class="field-row">
+              <div class="field">
+                <label for="from-city">From</label>
+                <input type="text" id="from-city" list="city-list" placeholder="Any city, e.g. Lahore (LHE)" required>
+              </div>
+              <div class="field" style="display:flex; align-items:flex-end; gap:.6rem;">
+                <div style="flex:1;">
+                  <label for="to-city">To</label>
+                  <input type="text" id="to-city" list="city-list" placeholder="Any city, e.g. Dubai (DXB)" required>
+                </div>
+                <button type="button" id="route-swap" class="route-swap" aria-label="Swap origin and destination"><i class='bx bx-transfer-alt'></i></button>
+              </div>
+            </div>
+
+            <datalist id="city-list">
+              <option value="Lahore (LHE)"><option value="Karachi (KHI)"><option value="Islamabad (ISB)">
+              <option value="Dubai (DXB)"><option value="London (LHR)"><option value="Doha (DOH)">
+              <option value="New York (JFK)"><option value="Toronto (YYZ)"><option value="Jeddah (JED)">
+            </datalist>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="travel-date">Travel date</label>
+                <input type="date" id="travel-date" required>
+              </div>
+              <div class="field">
+                <label for="passengers">Passengers</label>
+                <select id="passengers">
+                  <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cabin-class">Cabin class</label>
+                <select id="cabin-class">
+                  <option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="trip-type">Trip type</label>
+                <select id="trip-type">
+                  <option>One way</option><option>Round trip</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block"><i class='bx bx-search-alt'></i> Search &amp; Book</button>
+            <div id="booking-confirm" class="field-msg" style="display:none; margin-top:1rem;"></div>
+          </form>
+        </div>
+
+        <!-- Summary card -->
+        <div style="display:flex; flex-direction:column; gap:1.3rem;">
+          <div class="stat-card">
+            <div class="stat-top">
+              <div>
+                <div class="stat-label">Open Bookings</div>
+                <div class="stat-value">1,284</div>
+              </div>
+              <div class="stat-icon" style="background:var(--gold-dim);color:var(--gold-soft);"><i class='bx bx-purchase-tag-alt'></i></div>
+            </div>
+            <div class="stat-foot">Across 48 flights today</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top">
+              <div>
+                <div class="stat-label">Avg. Fare</div>
+                <div class="stat-value">Rs 46,200</div>
+              </div>
+              <div class="stat-icon" style="background:var(--sky-dim);color:var(--sky);"><i class='bx bx-money'></i></div>
+            </div>
+            <div class="stat-foot">Economy, one way</div>
+          </div>
+          <div class="card">
+            <h2 style="font-size:.95rem; margin-bottom:.6rem;">Booking Channels</h2>
+            <div style="display:flex; flex-direction:column; gap:.6rem; font-size:.82rem; color:var(--muted);">
+              <div style="display:flex; justify-content:space-between;"><span>Website &amp; app</span><b style="color:var(--text);">64%</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>Travel agents</span><b style="color:var(--text);">22%</b></div>
+              <div style="display:flex; justify-content:space-between;"><span>Counter / walk-in</span><b style="color:var(--text);">14%</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookings table -->
+      <div class="section-head">
+        <div>
+          <h2>Recent Bookings</h2>
+          <p>Manage passenger reservations across all routes</p>
+        </div>
+        <button class="btn btn-ghost btn-sm"><i class='bx bx-filter'></i> Filter</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reference</th><th>Passenger</th><th>Route</th><th>Date</th><th>Class</th><th>Fare</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">SK-8F21A</td><td>Hina Malik</td><td class="mono">LHE &rarr; DXB</td><td>22 Jul 2026</td><td>Business</td><td class="mono">Rs 128,000</td>
+              <td><span class="pill pill-green">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td class="mono">SK-3C90D</td><td>Bilal Sheikh</td><td class="mono">KHI &rarr; LHE</td><td>22 Jul 2026</td><td>Economy</td><td class="mono">Rs 22,500</td>
+              <td><span class="pill pill-green">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td class="mono">SK-6A17E</td><td>Ayesha Noor</td><td class="mono">LHE &rarr; LHR</td><td>23 Jul 2026</td><td>Premium Eco.</td><td class="mono">Rs 210,000</td>
+              <td><span class="pill pill-amber">Pending</span></td>
+            </tr>
+            <tr>
+              <td class="mono">SK-1D45B</td><td>Usman Tariq</td><td class="mono">ISB &rarr; LHE</td><td>22 Jul 2026</td><td>Economy</td><td class="mono">Rs 18,900</td>
+              <td><span class="pill pill-green">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td class="mono">SK-9E33F</td><td>Sara Farooq</td><td class="mono">LHE &rarr; JED</td><td>24 Jul 2026</td><td>Economy</td><td class="mono">Rs 61,300</td>
+              <td><span class="pill pill-red">Cancelled</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="brand">
+              <div class="brand-mark"><i class='bx bxs-plane-alt'></i></div>
+              <div>
+                <div class="brand-name">Skyline<span>Ops</span></div>
+                <div class="brand-tag">Airport Control</div>
+              </div>
+            </div>
+            <p class="footer-about">A single control tower for ticketing, gates, baggage and dining — built for teams that run airports, not spreadsheets.</p>
+            <div class="footer-social">
+              <a href="#" aria-label="Twitter"><i class='bx bxl-twitter'></i></a>
+              <a href="#" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+              <a href="#" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Operations</h4>
+            <ul>
+              <li><a href="index.html">Dashboard</a></li>
+              <li><a href="tickets.html">Ticket Management</a></li>
+              <li><a href="departures.html">Departures</a></li>
+              <li><a href="arrivals.html">Arrivals</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Passenger</h4>
+            <ul>
+              <li><a href="meals.html">Meals &amp; Dining</a></li>
+              <li><a href="tickets.html">Book a Ticket</a></li>
+              <li><a href="departures.html">Baggage Allowance</a></li>
+              <li><a href="#">Help Centre</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Tower</h4>
+            <ul class="footer-contact">
+              <li><i class='bx bx-map'></i> Allama Iqbal Intl. Airport, Lahore</li>
+              <li><i class='bx bx-phone'></i> +92 42 111 786 786</li>
+              <li><i class='bx bx-envelope'></i> ops@skylineops.example</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Skyline Ops. Built for the U Devs internship task.</span>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Status</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
